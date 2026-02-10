@@ -1,0 +1,35 @@
+# SGLang Online Serving Configuration
+# -----------------------------------
+# Adjust these values based on your hardware and deployment requirements.
+
+server:
+  # Model to serve (HuggingFace model ID or local path)
+  model_path: "meta-llama/Llama-3.1-8B-Instruct"
+  # Host address to bind to
+  host: "127.0.0.1"
+  # Port for HTTP server
+  port: 30000
+  # Tensor parallelism (number of GPUs for model sharding)
+  tp_size: 1
+  # Fraction of GPU memory to allocate for KV cache (null = auto)
+  mem_fraction_static: null
+  # Weight data type ("auto", "float16", "bfloat16")
+  dtype: "auto"
+  # Enable Prometheus metrics endpoint
+  enable_metrics: true
+
+client:
+  # Base URL for OpenAI-compatible client (must end with /v1)
+  base_url: "http://127.0.0.1:30000/v1"
+  # API key (SGLang ignores this by default unless --api-key is set on the server)
+  api_key: "EMPTY"
+  # Default model name for requests (should match the served model)
+  model: "meta-llama/Llama-3.1-8B-Instruct"
+
+generation:
+  # Default sampling parameters
+  temperature: 0.7
+  top_p: 0.95
+  max_tokens: 256
+  # Streaming enabled by default
+  stream: false
